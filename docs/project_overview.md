@@ -1,13 +1,17 @@
+## npm run electron:dev
+
 # Project: Orchestra - MCP Server Manager for Claude Code
 
 ## Overview
-Build a web-based UI application called "Orchestra" that manages Claude Code MCP servers. 
-It should provide a clean interface to view, enable/disable, and organize MCP servers 
+
+Build a web-based UI application called "Orchestra" that manages Claude Code MCP servers.
+It should provide a clean interface to view, enable/disable, and organize MCP servers
 without manually editing JSON configuration files.
 
 ## Core Functionality
 
 ### 1. Server Management
+
 - Read MCP server configurations from Claude Code config files:
   - Global: `~/.claude.json` or `~/.claude/settings.json`
   - Project: `.claude/settings.json` (in project directory)
@@ -25,12 +29,14 @@ without manually editing JSON configuration files.
 - Edit server configurations
 
 ### 2. Profile System
+
 - Create named profiles (e.g., "Web Dev", "Backend", "Data Analysis")
 - Each profile stores a set of enabled servers
 - Quick switch between profiles
 - Save/load profiles
 
 ### 3. Config File Safety
+
 - Validate JSON before writing
 - Create backups before modifying configs
 - Show diff preview before applying changes
@@ -39,7 +45,9 @@ without manually editing JSON configuration files.
 ## Technical Requirements
 
 ### Tech Stack Recommendation
+
 Use a modern, simple stack that's easy to iterate on:
+
 - **Frontend**: React with Vite (fast, modern, great DX)
 - **Styling**: Tailwind CSS (rapid UI development)
 - **Backend**: Electron or Tauri (for file system access)
@@ -49,30 +57,33 @@ Use a modern, simple stack that's easy to iterate on:
 - **UI Components**: shadcn/ui (beautiful, accessible, customizable)
 
 Alternative for maximum simplicity:
+
 - Pure HTML/CSS/JS with Electron
 - Or Tauri + vanilla JS if you want smaller binary
 
 ### File Structure
+
 orchestra/
 ├── src/
-│   ├── main/              # Electron main process
-│   │   ├── index.js       # Main entry point
-│   │   ├── config.js      # Config file reading/writing
-│   │   └── ipc.js         # IPC handlers
-│   ├── renderer/          # Frontend
-│   │   ├── App.jsx
-│   │   ├── components/
-│   │   │   ├── ServerList.jsx
-│   │   │   ├── ServerCard.jsx
-│   │   │   ├── ProfileSelector.jsx
-│   │   │   └── AddServerModal.jsx
-│   │   └── utils/
-│   │       └── config-parser.js
-│   └── preload.js         # Electron preload script
+│ ├── main/ # Electron main process
+│ │ ├── index.js # Main entry point
+│ │ ├── config.js # Config file reading/writing
+│ │ └── ipc.js # IPC handlers
+│ ├── renderer/ # Frontend
+│ │ ├── App.jsx
+│ │ ├── components/
+│ │ │ ├── ServerList.jsx
+│ │ │ ├── ServerCard.jsx
+│ │ │ ├── ProfileSelector.jsx
+│ │ │ └── AddServerModal.jsx
+│ │ └── utils/
+│ │ └── config-parser.js
+│ └── preload.js # Electron preload script
 ├── package.json
 └── README.md
 
 ## UI Design Guidelines
+
 - Clean, minimal interface (developers hate bloat)
 - Dark mode by default (light mode optional)
 - Use a color scheme that evokes orchestral themes (deep blues, purples, golds)
@@ -81,6 +92,7 @@ orchestra/
 - Responsive layout
 
 ## Key Features for MVP (v1)
+
 1. ✅ Display all configured MCP servers
 2. ✅ Enable/disable servers with toggle switches
 3. ✅ Add new servers via form
@@ -90,6 +102,7 @@ orchestra/
 7. ✅ JSON validation
 
 ## Nice-to-Have (v2)
+
 - Import/export configurations
 - Search/filter servers
 - Server templates from awesome-mcp-servers list
@@ -99,6 +112,7 @@ orchestra/
 - Server health check/testing
 
 ## Installation & Distribution
+
 - Package as native app for macOS, Windows, Linux
 - Provide installation instructions for:
   - Direct download (DMG, EXE, AppImage)
@@ -106,6 +120,7 @@ orchestra/
   - npm global install (optional)
 
 ## Development Steps
+
 1. Set up basic Electron + React + Vite project
 2. Implement config file reading (start with ~/.claude.json)
 3. Build server list UI component
@@ -118,7 +133,9 @@ orchestra/
 10. Write documentation
 
 ## Important Notes
+
 - The config files are JSON, specifically in the format:
+
 ```json
 {
   "mcpServers": {
@@ -157,3 +174,4 @@ Iterate from there
 
 Focus on getting the core enable/disable functionality working first.
 Everything else can be added incrementally.
+```
