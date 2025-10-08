@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename)
 let mainWindow
 
 function createWindow() {
-  const preloadPath = path.join(__dirname, 'preload.js')
+  const preloadPath = path.join(__dirname, 'preload.cjs')
   console.log('Preload path:', preloadPath)
   console.log('Preload exists:', fs.existsSync(preloadPath))
 
