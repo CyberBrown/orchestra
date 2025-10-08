@@ -2,6 +2,7 @@ import { app, BrowserWindow, ipcMain } from 'electron'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import * as config from './config.js'
+import fs from 'fs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -9,6 +10,10 @@ const __dirname = path.dirname(__filename)
 let mainWindow
 
 function createWindow() {
+  const preloadPath = path.join(__dirname, 'preload.js')
+  console.log('Preload path:', preloadPath)
+  console.log('Preload exists:', fs.existsSync(preloadPath))
+
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
@@ -16,16 +21,13 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#1a1f3a',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: preloadPath,
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
     },
     titleBarStyle: 'default',
     show: false,
   })
-
-  console.log('Preload path:', path.join(__dirname, 'preload.js'))
 
   // Show window when ready to avoid visual flash
   mainWindow.once('ready-to-show', () => {
